@@ -1,0 +1,39 @@
+@use '../../../../../assets/scss/abstracts/mixins' as m;
+@use '../../../../../assets/scss/abstracts/variables' as v;
+@use '../../../../../assets/scss/abstracts/functions' as f;
+
+.task-column{
+    border-radius: 8px;
+    box-shadow: 0px 2px 4px 0px #00000014;
+    padding: 1rem;
+    background-color: v.$white-color;
+    
+    .header{
+        position: relative;
+        padding-bottom: .5rem;
+        display: flex;
+        margin-bottom: 1rem;
+        justify-content: space-between;
+        &::after{
+            content: '';
+            position: absolute;
+            bottom: 0;
+            height: 2px;
+            left: 0;
+            background-color: v.$bg-gray-color;
+            width: 100%;
+        }
+        .title{
+            @include m.text-style(v.$text-color , 14px , 700);
+        }
+        .task-count{
+            background-color: v.$bg-gray-color;
+            padding: 2px 8px;
+            padding-top: 3px;
+            text-align: center;
+            border-radius: 12px;
+            @include m.text-style(v.$text-color , 10.3px , 700);
+        }
+    }
+    
+}

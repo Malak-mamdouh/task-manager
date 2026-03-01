@@ -1,0 +1,49 @@
+<div class="container">
+  <div class="row">
+    <h2 mat-dialog-title>Create Task</h2>
+    <mat-dialog-content class="mat-typography">
+      <form action="">
+        
+      <mat-form-field appearance="outline" class="w-100 custom-input">
+        <mat-label>Title</mat-label>
+        <input matInput placeholder="Title">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Description</mat-label>
+        <input matInput placeholder="Description">
+      </mat-form-field>
+
+      <mat-form-field class="w-50 mr-4">
+        <mat-label>Priority</mat-label>
+        <mat-select>
+          <mat-option value="high">High</mat-option>
+          <mat-option value="medium">Medium</mat-option>
+          <mat-option value="low">Low</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="w-50">
+        <mat-label>Status</mat-label>
+        <mat-select>
+          <mat-option value="toDo">To Do</mat-option>
+          <mat-option value="inProgress">In progress</mat-option>
+          <mat-option value="done">Done</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100 custom-input">
+        <mat-label>Asignee</mat-label>
+        <input matInput placeholder="Asignee">
+      </mat-form-field>
+
+      </form>
+
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button matButton mat-dialog-close>Cancel</button>
+      <button matButton [mat-dialog-close]="true">Create</button>
+    </mat-dialog-actions>
+    
+  </div>
+</div>

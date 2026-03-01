@@ -1,0 +1,24 @@
+<div class="card mt-3" [ngClass]="task.isOverdue ? 'taskOverdue' : ''">
+    <div class="card-body">
+        <div class="card-top">
+            <div class="task-priority" [ngClass]="definePriorityClass(task.priority)">
+                <span>{{task.priority}}</span>
+            </div>
+            <div class="options">
+                <button mat-icon-button [matMenuTriggerFor]="menu">
+                    <mat-icon>more_vert</mat-icon>
+                </button>
+
+                <mat-menu #menu="matMenu">
+                    <button mat-menu-item>Edit</button>
+                    <button mat-menu-item>Delete</button>
+                </mat-menu>
+            </div>
+        </div>
+        <h5 class="card-title">{{task.title}}</h5>
+        <p class="card-text">{{task.description}}</p>
+        <div class="due-date"> {{getDiffDaysTillDue(task.isOverdue , task.dueDate)}}</div>
+        <div class="task-type">️ {{task.tags}}</div>
+        <div class="assignee"><div class="avatar"><span>{{task.assignee.avatar}}</span></div> {{task.assignee.name}}</div>
+    </div>
+</div>

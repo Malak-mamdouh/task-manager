@@ -1,0 +1,78 @@
+@use '../../../../../assets/scss/abstracts/mixins' as m;
+@use '../../../../../assets/scss/abstracts/variables' as v;
+@use '../../../../../assets/scss/abstracts/functions' as f;
+
+.card{
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    &.taskOverdue{
+        background-color: v.$bg-red-color;
+        border-left: 4px solid v.$red-color;
+    }
+    .card-body{
+        .card-top{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            .task-priority{
+                display: inline-block;
+                padding: 4px 8px;
+                border-radius: 4px;
+                text-align: center;
+                &.high{
+                    background-color: v.$bg-red-color;
+                    span{
+                        @include m.text-style(v.$red-color ,  f.px-to-rem(10.8px) , 700)
+                    }
+                }
+                &.medium{
+                    background-color: v.$yellow-color;
+                    span{
+                        @include m.text-style(v.$orange-color ,  f.px-to-rem(10.8px) , 700)
+                    }
+                }
+                &.low{
+                    background-color: v.$yellow-color;
+                    span{
+                        @include m.text-style(v.$green-color ,  f.px-to-rem(10.8px) , 700)
+                    }
+                }
+                
+                
+            }
+
+        }
+        .card-title{
+            @include m.text-style(v.$text-color ,  f.px-to-rem(13.6px) , 700);
+            margin-top: 1rem;
+        }
+        .card-text{
+            @include m.text-style(v.$text-gray-color ,  f.px-to-rem(12.1px) , 400);
+        }
+        .due-date{
+            @include m.text-style(v.$text-gray-color ,  f.px-to-rem(11.4px) , 400);
+        }
+        .task-type{
+            margin-top: .5rem;
+            @include m.text-style(v.$text-gray-color ,  f.px-to-rem(12px) , 400);
+        }
+        .assignee{
+            position: relative;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            .avatar{
+                width: 24px;
+                height: 24px;
+                @include m.text-style(v.$white-color ,  f.px-to-rem(10px) , 700);
+            }
+            &::before{
+                content: '';
+                height: 2px;
+                width: 100%;
+                top: 0;
+                background-color: v.$bg-gray-color;
+                position: absolute;
+            }
+        }
+    }
+}

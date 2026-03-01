@@ -1,0 +1,56 @@
+@use '../../../../../assets/scss/abstracts/mixins' as m;
+@use '../../../../../assets/scss/abstracts/variables' as v;
+@use '../../../../../assets/scss/abstracts/functions' as f;
+
+.tabs-filter{
+    background-color: v.$white-color;
+    padding: 16px 16px 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 8px;
+    .nav-item{
+        margin-inline-end: 0.8rem;
+        .nav-link {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 8px;
+            color: v.$text-color;
+            @include m.text-style( #000000 , f.px-to-rem(13.3px) , 400);
+            &:hover {
+                background: v.$hover-color;
+            }
+            &.active {
+                background-color: #1976d2 ;
+                color: #ffffff;
+            }
+        }
+    }
+    .create-task-btn{
+        background-color: v.$main-color;
+        border-radius: 4px;
+        padding: 8px 24px;
+        @include m.text-style( v.$white-color ,f.px-to-rem(12.9px), 500)
+    }
+}
+
+
+// ── Trigger Button ────────────────────
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 17px;
+  background: v.$white-color;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  @include m.text-style( v.$text-color ,f.px-to-rem(14px), 500);
+  cursor: pointer;
+  margin-inline-end: 10px;
+  &:hover {
+    background: #fafafa;
+  }
+}
+.mat-mdc-menu-panel{
+    background-color: v.$white-color;
+}

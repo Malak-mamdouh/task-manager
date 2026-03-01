@@ -1,0 +1,22 @@
+@use '../../../../assets/scss/abstracts/mixins' as m;
+@use '../../../../assets/scss/abstracts/variables' as v;
+@use '../../../../assets/scss/abstracts/functions' as f;
+
+.card{
+    border-radius: 8px;
+    padding: 15px 10px;
+    background-color: v.$white-color;
+    box-shadow: 0px 4px 8px 0px #0000001F;
+    .card-title{
+        @include m.text-style(v.$text-color , f.px-to-rem(12.9px) , 400)
+    }
+    .card-body{
+        .tasks-number{
+            @include m.text-style( v.$text-color ,  f.px-to-rem(29.8px) , 700);
+            margin-top: 1rem;
+        }
+        .date{
+            @include m.text-style( v.$green-color ,  f.px-to-rem(11.3px) , 400)
+        }
+    }
+}

@@ -1,0 +1,34 @@
+<div class="tabs-filter">
+    <ul class="nav">
+        @for (filter of filters; track $index) {
+            <li class="nav-item">
+                <a class="nav-link" (click)="setFilter(filter)" routerLinkActive="active" [class.active]="activeFilter() == filter">{{filter}}</a>
+            </li>
+        }
+        <!-- <button matButton (click)="openDialog()">Open dialog</button> -->
+    </ul>
+    <div class="left-side">
+        <button
+            class="filter-btn"
+            [matMenuTriggerFor]="priorityMenu">
+            {{ selectedPriority() }}
+            <mat-icon>keyboard_arrow_down</mat-icon>
+        </button>
+
+        <mat-menu #priorityMenu="matMenu" class="priority-dropdown">
+            @for (priority of priorities; track priority) {
+                <button
+                mat-menu-item
+                [class.selected]="selectedPriority() === priority"
+                (click)="selectPriority(priority)"
+                >
+                {{ priority }}
+                </button>
+            }
+        </mat-menu>
+    
+        <button class="btn btn-primary create-task-btn" (click)="openDialog()">
+                + New Task
+        </button>
+    </div>
+</div>

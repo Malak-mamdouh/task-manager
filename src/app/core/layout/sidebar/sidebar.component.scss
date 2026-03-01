@@ -1,0 +1,41 @@
+@use '../../../../assets/scss/abstracts/mixins' as m;
+@use '../../../../assets/scss/abstracts/variables' as v;
+@use '../../../../assets/scss/abstracts/functions' as f;
+
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background: v.$white-color;
+  border-right: 1px solid #eee;
+  box-shadow: 0px 2px 4px 0px #00000014;
+
+  .nav-item{
+    margin-bottom: 0.8rem;
+    .nav-link {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-radius: 8px;
+      color: v.$text-color;
+      &:hover {
+        background: v.$hover-color;  
+      }
+      &.active {
+        background: #1976d2;
+        color: v.$white-color;
+      }
+      .icon{
+        margin-inline-end: 0.3rem;
+      }
+    }
+  }
+  .create-task-btn{
+    background-color: v.$main-color;
+    border-radius: 4px;
+    width: 192px !important;
+    height: 32px;
+    padding: 6px 16px;
+    @include m.text-style( v.$white-color ,f.px-to-rem(12.9px), 500)
+  }
+}

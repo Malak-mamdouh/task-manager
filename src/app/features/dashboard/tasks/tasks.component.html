@@ -1,0 +1,20 @@
+<div class="row mt-3">
+    <div class="col-12 mb-4">
+        <app-task-tabs (filterVal)="onFilter($event)"></app-task-tabs>
+    </div>
+    <div class="col-4">
+        @if (filteredValue == 'All' || filteredValue === 'To Do') {
+            <app-task-column column_title='To Do' [tasks]="todoTasks()"></app-task-column>
+        }
+    </div>
+    <div class="col-4">
+        @if (filteredValue == 'All' || filteredValue === 'In Progress') {
+            <app-task-column column_title='In Progress' [tasks]="inProgressTasks()"></app-task-column>
+        }
+    </div>
+    <div class="col-4">
+        @if (filteredValue == 'All' || filteredValue === 'Done') {
+            <app-task-column column_title='Done' [tasks]="doneTasks()"></app-task-column>
+        }
+    </div>
+</div>

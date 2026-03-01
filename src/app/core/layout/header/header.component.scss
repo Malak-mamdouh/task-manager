@@ -1,0 +1,39 @@
+@use '../../../../assets/scss/abstracts/mixins' as m;
+@use '../../../../assets/scss/abstracts/variables' as v;
+@use '../../../../assets/scss/abstracts/functions' as f;
+
+.navbar{
+    box-shadow: 0px 2px 4px 0px #00000014;
+    background-color: white !important;
+    padding-block: 0.7rem;
+    .navbar-collapse{
+        justify-content: center;
+        .search-form{
+            width: 400px;
+            height: 33px;
+            position: relative;
+            .search-icon{
+                position: absolute;
+                left: 0.5rem;
+                top: 0.5rem;
+                font-size: f.px-to-rem(18px);
+            }
+            .search-input{
+                padding-inline-start: 2rem;
+                &::placeholder{
+                    @include m.text-style(v.$text-gray-color , f.px-to-rem(12.4px) , 400)
+                }
+            }
+        }
+    }
+    .profile{
+        img{
+            margin-inline-end: 1rem;
+        }
+        .avatar{
+            width: 40px;
+            height: 40px;
+            @include m.text-style( v.$white-color , f.px-to-rem(15.9px), 700)
+        }
+    }
+}

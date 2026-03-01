@@ -1,1 +1,22 @@
+
+@use '@angular/material' as mat;
+@use './assets/scss/abstracts/variables' as v;
+
 /* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body {
+     margin: 0; 
+     font-family: "Inter", sans-serif;
+     background-color: v.$bg-color;
+     .avatar{
+          display: inline-flex;
+          justify-content: center;
+          align-items: center;
+          background-color: #1976D2;
+          border-radius: 50%;
+     }
+}
+.mat-mdc-menu-panel{
+    background-color: v.$white-color;
+}

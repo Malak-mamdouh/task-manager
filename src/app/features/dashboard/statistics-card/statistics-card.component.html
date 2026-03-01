@@ -1,0 +1,16 @@
+<div class="row my-3">
+    @for (cardInfo of statistics_data(); track cardInfo.id) {
+        <div class="col-3">
+            <div class="card">
+              <div class="card-body">
+                <h6 class="card-title">
+                    <span>{{cardInfo.icon}}</span>
+                    {{cardInfo.title}}
+                </h6>
+                <div class="tasks-number">{{cardInfo.value}}</div>
+                <span class="date" [ngStyle]="{'color': cardInfo.color}">{{cardInfo.change}} {{cardInfo.changeLabel}}</span>
+              </div>
+            </div>
+        </div>
+    }
+</div>
